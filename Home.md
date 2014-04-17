@@ -16,9 +16,3 @@ API documentation:
 * [monifu-core](http://www.monifu.org/monifu-core/current/api/)
 * [monifu-core-js](http://www.monifu.org/monifu-core-js/current/api/)
 
-Release Notes:
-
-* [Version 0.5 - April 10, 2014](release-notes/0.5.md)
-* [Version 0.4 - March 31, 2014](release-notes/0.4.md)
-* [Version 0.3 - March 27, 2014](release-notes/0.3.md)
-
