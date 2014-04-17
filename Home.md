@@ -1,15 +1,15 @@
-<img src="docs/assets/monifu.png" align="right" />
+<img src="assets/monifu.png" align="right" />
 
-Extensions to Scala's standard library for multi-threading primitives, functional programming and whatever makes life easier. Targets both the JVM and [Scala.js](http://www.scala-js.org/).
+Monifu's goals are to provide extensions to Scala's standard library for multi-threading primitives, functional programming and whatever makes life easier and to target both the JVM and [Scala.js](http://www.scala-js.org/).
 
-[![Build Status](https://travis-ci.org/alexandru/monifu.png?branch=v0.6-SNAPSHOT)](https://travis-ci.org/alexandru/monifu)
+The provided functionality is split into multiple subprojects, allowing one to only import what's needed.
 
-## Documentation
+## Monifu Core
 
 Available docs:
 
-* [Atomic References](docs/atomic.md) 
-* [Schedulers](docs/schedulers.md) and [Cancelables](docs/cancelables.md)
+* [Atomic References](core/atomic.md) 
+* [Schedulers](core/schedulers.md) and [Cancelables](core/cancelables.md)
 
 API documentation:
 
@@ -18,32 +18,7 @@ API documentation:
 
 Release Notes:
 
-* [Version 0.5 - April 10, 2014](/docs/release-notes/0.5.md)
-* [Version 0.4 - March 31, 2014](/docs/release-notes/0.4.md)
-* [Version 0.3 - March 27, 2014](/docs/release-notes/0.3.md)
+* [Version 0.5 - April 10, 2014](release-notes/0.5.md)
+* [Version 0.4 - March 31, 2014](release-notes/0.4.md)
+* [Version 0.3 - March 27, 2014](release-notes/0.3.md)
 
-## Usage
-
-The packages are published on Maven Central.
-
-Compiled for Scala 2.10 and Scala 2.11.0-RC4. Also cross-compiled to
-the latest Scala.js (at the moment Scala.js 0.4.2).
-
-Current stable release is: 0.5
-
-### For the JVM
-
-```scala
-libraryDependencies += "org.monifu" %% "monifu-core" % "0.5"
-```
-
-### For targeting Javascript runtimes with Scala.js
-
-```scala
-libraryDependencies += "org.monifu" %% "monifu-core-js" % "0.5"
-```
-
-## License
-
-All code in this repository is licensed under the Apache License, Version 2.0.
-See [LICENCE.txt](./LICENSE.txt).
