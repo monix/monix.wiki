@@ -1,4 +1,4 @@
-## What Java/JDK version is used/required by the published artifacts?
+## What Java/JDK version is required?
 
 Monifu officially targets `Java SE 6`. This may change in future versions, so you cannot depend on this guarantee long-term. Unless otherwise noted, Monifu targets the default jvm backend of the latest Scala stable release. 
 
