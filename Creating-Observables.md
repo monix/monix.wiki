@@ -32,10 +32,10 @@ def emit[T](elem: T, nrOfTimes: Int)(implicit scheduler: Scheduler): Observable[
 // usage sample
 import monifu.concurrent.Scheduler.Implicits.global
 
-emit(elem=30, nrOfTimes=3).dump("Sample").subscribe()
-//=> 0: Sample-->30
-//=> 1: Sample-->30
-//=> 2: Sample-->30
+emit(elem=30, nrOfTimes=3).dump("onNext").subscribe()
+//=> 0: onNext-->30
+//=> 1: onNext-->30
+//=> 2: onNext-->30
 ```
 
 ## empty()
