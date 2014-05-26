@@ -87,3 +87,7 @@ Observable.interval(1.second)
   .map(response => response.body) // prints response body
   .foreach(x => println(x)) // foreach element, print
 ```
+
+## Further Reading
+
+* [[Creating Observables]]
