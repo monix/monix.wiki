@@ -67,7 +67,7 @@ again, this API can surely use improvement.
 ## Monifu's Scheduler
 
 A
-[monifu.concurrent.Scheduler](../monifu-core/src/shared/scala/monifu/concurrent/Scheduler.scala)
+[monifu.concurrent.Scheduler](https://github.com/alexandru/monifu/blob/master/monifu/src/shared/scala/monifu/concurrent/Scheduler.scala)
 is a super-set of a
 [scala.concurrent.ExecutionContext](http://www.scala-lang.org/api/current/#scala.concurrent.ExecutionContext),
 that is as I've said, inspired by [Rx.Scheduler](https://github.com/Netflix/RxJava/wiki/Scheduler).
@@ -80,7 +80,7 @@ val s = monifu.concurrent.Scheduler.computation
 ```
 
 This is in fact an instance of
-[ConcurrentScheduler](../monifu-core/src/main/scala/monifu/concurrent/schedulers/ConcurrentScheduler.scala),
+[ConcurrentScheduler](https://github.com/alexandru/monifu/blob/master/monifu/src/main/scala/monifu/concurrent/schedulers/ConcurrentScheduler.scala),
 the only provided implementation at the moment of writing (because it
 is sufficient for most needs), with `Scheduler.computation` being a
 default instance that internally uses
@@ -140,7 +140,7 @@ task.cancel()
 ```
 
 As you can see, the returned token is a
-[Cancelable](../monifu-core/src/shared/scala/monifu/concurrent/Cancelable.scala)
+[Cancelable](https://github.com/alexandru/monifu/blob/master/monifu/src/shared/scala/monifu/concurrent/Cancelable.scala)
 that can be used to cancel the pending execution.
 
 #### Delayed execution
@@ -161,7 +161,7 @@ task.cancel()
 
 The above schedules a computation to run after 1 second since now. The
 returned token is also a
-[Cancelable](../monifu-core/src/shared/scala/monifu/concurrent/Cancelable.scala)
+[Cancelable](https://github.com/alexandru/monifu/blob/master/monifu/src/shared/scala/monifu/concurrent/Cancelable.scala)
 that can be used to cancel the pending execution.
 
 #### Repeated execution
@@ -225,7 +225,7 @@ Counter: 10
 
 And then it will stop, by itself. This is a more general variant of
 `scheduleRepeated` and in fact if you look at
-[its implementation](../monifu-core/src/shared/scala/monifu/concurrent/Scheduler.scala),
+[its implementation](https://github.com/alexandru/monifu/blob/master/monifu/src/shared/scala/monifu/concurrent/Scheduler.scala),
 `scheduleRepeated` is implemented in terms of `scheduleRecursive`,
 something like this:
 
@@ -311,7 +311,7 @@ def withTimeout[T](f: Future[T], atMost: FiniteDuration)(implicit s: Scheduler):
 
 This is such a useful combinator that it's provided as an extension
 method for futures in Monifu's
-[FutureExtensions](../monifu-core/src/shared/scala/monifu/concurrent/extensions.scala)
+[FutureExtensions](https://github.com/alexandru/monifu/blob/master/monifu/src/shared/scala/monifu/concurrent/extensions.scala)
 and so you can use it directly without wheel reinvention:
 
 ```scala
@@ -324,7 +324,7 @@ val futureWithTimeout = myFuture.withTimeout(1.second)
 
 Actually, since we are on the subject, you also have `delayedResult`
 as an extension of the `Future` companion object, also available in
-[FutureCompanionExtensions](../monifu-core/src/shared/scala/monifu/concurrent/extensions.scala),
+[FutureCompanionExtensions](https://github.com/alexandru/monifu/blob/master/monifu/src/shared/scala/monifu/concurrent/extensions.scala),
 who's implementation is something like:
 
 ```scala
@@ -407,7 +407,7 @@ Monifu is cross-compiled to [Scala.js](http://www.scala-js.org/) and
 as such you can target Javascript runtimes with it.
 
 The available `Scheduler` implementation is
-[JSAsyncScheduler](../monifu-core-js/src/main/scala/monifu/concurrent/schedulers/JSAsyncScheduler.scala)
+[JSAsyncScheduler](https://github.com/alexandru/monifu/blob/master/monifu-js/src/main/scala/monifu/concurrent/schedulers/JSAsyncScheduler.scala)
 and is based on Javascript's `global.setTimeout` for scheduling. It's
 a full-fledged `Scheduler` implementation and you can use it as such:
 
@@ -427,11 +427,4 @@ val task = s.scheduleRecursive(1.second, 2.seconds, { reschedule =>
 
 ## Further Reading
 
-Also see the document on [Cancelables](./cancelables.md).
-
-# TODO
-
-- provide a Scheduler.newThread implementation 
-- provide a Scheduler.trampoline implementation, for batched execution
-  of tasks on the current thread (risky, so I'm still debating the
-  necessity for it)
+Also see the document on [[Cancelables]].
