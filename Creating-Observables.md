@@ -202,5 +202,5 @@ Monifu defines the following implicit conversions visible whenever you have a Sc
 This means that you can for example `flatMap` over futures:
 
 ```scala
-observable.flatMap(x => WS.request(s"http://some.endpoint.com/fetch?token=$x).get)
+observable.flatMap(x => WS.request(s"http://some.endpoint.com/fetch?token=$x").get)
 ```
