@@ -179,7 +179,7 @@ Observable.fromIterable(List("A", "B", "C")).dump("Sample").subscribe()
 
 ## Future[T] is an Observable[T]
 
-Monifu defines the following implicit conversions visible whenever you have a Scala [Future](http://docs.scala-lang.org/overviews/core/futures.html) and want an Observable:
+Monifu defines the following implicit conversions visible whenever you have a Scala [Future[T]](http://docs.scala-lang.org/overviews/core/futures.html) and want an `Observable[T]`:
 
 ```scala
   implicit def FutureIsObservable[T](future: Future[T])(implicit scheduler: Scheduler): Observable[T] =
