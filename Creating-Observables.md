@@ -7,7 +7,7 @@ Functions for creating observables:
 
 ***
 
-## create()
+## create(fn)
 
 Creates an Observable from the specified function that's meant to be executed on `subscribe()`.
 
@@ -57,7 +57,7 @@ obs.dump("Sample").subscribe()
 //=> 0: Sample completed
 ```
 
-## unit()
+## unit(elem)
 
 Creates an observable that doesn't emit anything, but immediately calls `onComplete` instead.
 
@@ -72,7 +72,7 @@ obs.dump("Sample").subscribe()
 //=> 1: Sample completed
 ```
 
-## error()
+## error(ex)
 
 Creates an empty Observable that emits the given error.
 
