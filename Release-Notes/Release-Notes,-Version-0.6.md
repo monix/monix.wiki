@@ -1,4 +1,4 @@
-## Release Notes - Version 0.6 - April 23, 2014
+## Version 0.6 - April 23, 2014
 
 <img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/monifu.png" align="right" />
 
