@@ -1,5 +1,6 @@
 Functions for creating observables:
 
+* [empty](Creating-Observables#wiki-empty()) - creates an Observable that doesn't emit anything besides `onComplete`
 ***
 
 ## empty()
