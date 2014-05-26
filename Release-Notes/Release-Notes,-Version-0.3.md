@@ -1,4 +1,4 @@
-## Release Notes - Version 0.3 - March 27, 2014
+## Version 0.3 - March 27, 2014
 
 - Atomic References are finally stable, with the documentation
   available at: [/docs/atomic.md](/docs/atomic.md)
