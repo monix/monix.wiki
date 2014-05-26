@@ -1,4 +1,3 @@
-<ul class="wiki-pages">
-  <li>[[Frequently Asked Questions]]</li>
-  <li>[[Cancelables]]</li>
-</ul>
+* [[Frequently Asked Questions]]
+* [[Atomic References]]
+* [[Schedulers]] and [[Cancelables]]
