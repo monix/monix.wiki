@@ -8,7 +8,8 @@ Functions for creating observables:
 * [interval(period)](Creating-Observables#intervalperiod) - creates an Observable that emits auto-incremented natural numbers (longs) spaced by a given time interval
 * [continuous(elem)](Creating-Observables#continuouselem) - emits the given element repeatedly
 * [range(from, until, step=1)](Creating-Observables#rangefrom-until-step1) - emits natural numbers in the given range
-* [fromSequence(seq)](Creating-Observables#fromSequenceseq) - converts a Scala sequence into an Observable
+* [fromSequence(seq)](Creating-Observables#fromsequenceseq) - converts a Scala sequence into an Observable
+* [fromIterable(iter)](Creating-Observables#fromiterableiter) - converts any kind of iterable into an Observable
 
 
 See also:
@@ -156,6 +157,20 @@ Converts a Scala sequence ([Seq[T]](http://www.scala-lang.org/api/current/index.
 
 ```scala
 Observable.fromSequence(List("A", "B", "C")).dump("Sample").subscribe()
+//=> 0: Sample-->A
+//=> 1: Sample-->B
+//=> 2: Sample-->C
+//=> 3: Sample completed
+```
+
+## fromIterable(iter)
+
+Converts any kind of `Iterable` (either Java's [Iterable](http://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html) or Scala's [Iterable](www.scala-lang.org/api/current/index.html#scala.collection.Iterable)) into an Observable.
+
+<img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/fromIterable.png" />
+
+```scala
+Observable.fromIterable(List("A", "B", "C")).dump("Sample").subscribe()
 //=> 0: Sample-->A
 //=> 1: Sample-->B
 //=> 2: Sample-->C
