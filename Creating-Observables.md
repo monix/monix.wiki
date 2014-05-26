@@ -7,6 +7,7 @@ Functions for creating observables:
 * [never()](Creating-Observables#never) - creates an empty Observable that never emits anything, not even `onComplete`
 * [interval(period)](Creating-Observables#intervalperiod) - creates an Observable that emits auto-incremented natural numbers (longs) spaced by a given time interval
 * [continuous(elem)](Creating-Observables#continuouselem) - emits the given element repeatedly
+* [range(from, until, step=1)](Creating-Observables#rangefrom-until-step1) - emits natural numbers in the given range
 
 
 See also:
