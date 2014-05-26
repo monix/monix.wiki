@@ -1,7 +1,3 @@
-# Release Notes - 0.9
-
-<img src="/docs/assets/monifu.png" align="right" />
-
 ## Version 0.9.0-alpha1 - May 16, 2014
 
 - Add preview version for Rx Observables in `monifu.rx`
