@@ -75,6 +75,7 @@ An `Observable` is thus like an `Iterable`, a factory for building producers of 
 
 ```scala
 import monifu.concurrent.Scheduler.Implicits.global
+import play.api.libs.ws._
 import monifu.reactive._
 
 // emits an auto-incremented number, every second
@@ -82,6 +83,7 @@ Observable.interval(1.second)
   .drop(10) // drops the first 10 emitted events
   .take(100) // takes the first 100 emitted events
   .flatMap(x => WS.request(s"http://some.endpoint.com/request?tick=$x").get())
+  .filter(response => response.status == 200)
   .map(response => response.body) // prints response body
   .foreach(x => println(x)) // foreach element, print
 ```
