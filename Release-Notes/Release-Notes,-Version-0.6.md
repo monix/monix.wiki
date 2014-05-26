@@ -1,7 +1,5 @@
 ## Version 0.6 - April 23, 2014
 
-<img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/monifu.png" align="right" />
-
 - upgraded Scala 2.11 version to Scala 2.11.0
 - bumped Scala.js version to 0.4.3
 - added `TrampolineScheduler` for both the JVM and Scala.js
