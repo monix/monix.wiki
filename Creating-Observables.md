@@ -176,3 +176,30 @@ Observable.fromIterable(List("A", "B", "C")).dump("Sample").subscribe()
 //=> 2: Sample-->C
 //=> 3: Sample completed
 ```
+
+## Future[T] is an Observable[T]
+
+Monifu defines the following implicit conversions visible whenever you have a Scala Future and want an Observable:
+
+```scala
+  implicit def FutureIsObservable[T](future: Future[T])(implicit scheduler: Scheduler): Observable[T] =
+    Observable.create { o =>
+      val observer = SafeObserver(o)
+
+      future.onComplete {
+        case Success(value) =>
+          observer.onNext(value).onSuccess {
+            case Continue =>
+              observer.onComplete()
+          }
+        case Failure(ex) =>
+          observer.onError(ex)
+      }
+    }
+```
+
+This means that you can for example `flatMap` over futures:
+
+```scala
+observable.flatMap(x => WS.request(s"http://some.endpoint.com/fetch?token=$x).get)
+```
