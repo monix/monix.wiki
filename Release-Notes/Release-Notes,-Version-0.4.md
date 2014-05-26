@@ -1,3 +1,5 @@
+## Release Notes - Version 0.4 - March 31, 2014
+
 <img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/monifu.png" align="right" />
 
 - add the `Scheduler` interface with its related implementations
