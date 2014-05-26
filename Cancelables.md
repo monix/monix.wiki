@@ -7,9 +7,7 @@ Monifu's Cancelables and [[Schedulers]] are inspired by .NET's
 [RxJava](https://github.com/Netflix/RxJava) and are cross-compiled to
 [Scala.js](scala-js.org) for also targeting JavaScript runtimes.
 
-Rough equivalents of Monifu's
-[Cancelable](../monifu/src/shared/scala/monifu/concurrent/Cancelable.scala)
-interface:
+Rough equivalents of Monifu's `Cancelable` interface:
 
 - [java.io.Closable](http://docs.oracle.com/javase/7/docs/api/java/io/Closeable.html),
   pity that this standard interface has improper naming ("cancel" is
