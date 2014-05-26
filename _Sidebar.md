@@ -1,5 +1,6 @@
 * [[Atomic References]]
 * [[Schedulers]] and [[Cancelables]]
 * [[Reactive Extensions (Rx)]]
+  * [[Creating Observables]]
 * [[Frequently Asked Questions]]
 * [[Release Notes]]
