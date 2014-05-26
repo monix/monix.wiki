@@ -5,6 +5,7 @@ Functions for creating observables:
 * [unit(elem)](Creating-Observables#unitelem) - creates an Observable that emits just one (given) element
 * [error(ex)](Creating-Observables#errorex) - creates an empty Observable that emits the given error
 * [never()](Creating-Observables#never) - creates an empty Observable that never emits anything, not even `onComplete`
+* [interval(period)](Creating-Observables#intervalperiod) - creates an Observable that emits auto-incremented natural numbers (longs) spaced by a given time interval
 
 See also:
 
@@ -97,3 +98,18 @@ Creates an empty `Observable` that never emits anything, not even `onComplete`. 
 
 <img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/never.png" />
 
+## interval(period)
+
+Creates an Observable that emits auto-incremented natural numbers (longs) spaced by a given time interval. Starts from 0 with no delay, after which it emits incremented numbers spaced by the `period` of time.
+
+<img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/interval.png" />
+
+```scala
+import concurrent.duration._
+
+Observable.interval(1.second).take(3).dump("Sample").subscribe()
+//=> 0: Sample-->0
+//=> 1: Sample-->1
+//=> 2: Sample-->2
+//=> 3: Sample completed
+```
