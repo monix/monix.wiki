@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/monifu.png" align="right" />
 
-Monifu's Schedulers and [Cancelables](./Cancelables.md) are inspired by .NET's
+Monifu's Schedulers and [[Cancelables]] are inspired by .NET's
 [Reactive Extensions](https://rx.codeplex.com/) and Netflix's
 [RxJava](https://github.com/Netflix/RxJava) and are cross-compiled to
 [Scala.js](scala-js.org) for also targeting JavaScript runtimes.
