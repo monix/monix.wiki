@@ -1,6 +1,4 @@
-# Release Notes - Version 0.7.0 - April 26, 2014
-
-<img src="/docs/assets/monifu.png" align="right" />
+## Release Notes - Version 0.7.0 - April 26, 2014
 
 - add `monifu.misc.Unsafe` to mirror `sun.misc.Unsafe`
 - major refactoring of Atomic references to be based on `sun.misc.Unsafe` instead of wrapping
@@ -9,6 +7,6 @@
 - add a type-safe equality macro in `monifu.syntax`
 - add more tests for every implementation in `monifu.concurrent.atomic`
 
-# Version 0.7.1 - April 26, 2014
+## Version 0.7.1 - April 26, 2014
 
 - add `monifu.syntax.ForeachCloseable` for safe handling of resources
