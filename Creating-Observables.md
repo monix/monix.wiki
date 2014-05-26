@@ -5,6 +5,11 @@ Functions for creating observables:
 * [unit(elem)](Creating-Observables#unitelem) - creates an Observable that emits just one (given) element
 * [error(ex)](Creating-Observables#errorex) - creates an empty Observable that emits the given error
 
+See also:
+
+* [Observable](http://www.monifu.org/monifu/current/api/#monifu.reactive.Observable$) object
+* [Intro to Rx - Simple Factory Methods](http://www.introtorx.com/Content/v1.0.10621.0/04_CreatingObservableSequences.html#SimpleFactoryMethods)
+
 ***
 
 ## create(fn)
