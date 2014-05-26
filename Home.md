@@ -1,1 +1,2 @@
-Welcome to the monifu wiki!
+[[/assets/monifu-300.png|align=right]]
+
