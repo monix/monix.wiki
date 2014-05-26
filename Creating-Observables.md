@@ -8,6 +8,7 @@ Functions for creating observables:
 * [interval(period)](Creating-Observables#intervalperiod) - creates an Observable that emits auto-incremented natural numbers (longs) spaced by a given time interval
 * [continuous(elem)](Creating-Observables#continuouselem) - emits the given element repeatedly
 * [range(from, until, step=1)](Creating-Observables#rangefrom-until-step1) - emits natural numbers in the given range
+* [fromSequence(seq)](Creating-Observables#fromSequenceseq) - converts a Scala sequence into an Observable
 
 
 See also:
@@ -145,4 +146,18 @@ Observable.range(1, 10, step=2).dump("Sample").subscribe()
 //=> 3: Sample-->7
 //=> 4: Sample-->9
 //=> 5: Sample completed
+```
+
+## fromSequence(seq)
+
+Converts a Scala sequence ([Seq[T]](http://www.scala-lang.org/api/current/index.html#scala.collection.Seq)) into  an Observable.
+
+<img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/fromSequence.png" />
+
+```scala
+Observable.fromSequence(List("A", "B", "C")).dump("Sample").subscribe()
+//=> 0: Sample-->A
+//=> 1: Sample-->B
+//=> 2: Sample-->C
+//=> 3: Sample completed
 ```
