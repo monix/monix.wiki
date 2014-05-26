@@ -12,7 +12,6 @@ Functions for creating observables:
 * [fromIterable(iter)](Creating-Observables#fromiterableiter) - converts any kind of iterable into an Observable
 * [Future[T] is viewed as an Observable[T]](Creating-Observables#futuret-is-an-observablet) 
 
-
 See also:
 
 * Scaladoc: [Observable](http://www.monifu.org/monifu/current/api/#monifu.reactive.Observable$) object
@@ -180,7 +179,7 @@ Observable.fromIterable(List("A", "B", "C")).dump("Sample").subscribe()
 
 ## Future[T] is an Observable[T]
 
-Monifu defines the following implicit conversions visible whenever you have a Scala Future and want an Observable:
+Monifu defines the following implicit conversions visible whenever you have a Scala [Future](http://docs.scala-lang.org/overviews/core/futures.html) and want an Observable:
 
 ```scala
   implicit def FutureIsObservable[T](future: Future[T])(implicit scheduler: Scheduler): Observable[T] =
