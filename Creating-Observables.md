@@ -6,7 +6,7 @@ Functions for creating observables:
 * [error(ex)](Creating-Observables#errorex) - creates an empty Observable that emits the given error
 * [never()](Creating-Observables#never) - creates an empty Observable that never emits anything, not even `onComplete`
 * [interval(period)](Creating-Observables#intervalperiod) - creates an Observable that emits auto-incremented natural numbers (longs) spaced by a given time interval
-* [continuous(elem)](Creating-Observables#continouselem) - emits the given element repeatedly
+* [continuous(elem)](Creating-Observables#continuouselem) - emits the given element repeatedly
 
 See also:
 
