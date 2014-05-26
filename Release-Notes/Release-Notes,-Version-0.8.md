@@ -1,6 +1,4 @@
-# Release Notes - Version 0.8.0 - May 13, 2014
-
-<img src="/docs/assets/monifu.png" align="right" />
+## Version 0.8.0 - May 13, 2014
 
 - Add `monifu.concurrent.async.Cache`
 - Initiate `benchmarks` sub-project (for benchmarks based on Caliper)
