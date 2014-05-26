@@ -15,5 +15,6 @@ Articles:
 
 * [[Atomic References]]
 * [[Schedulers]] and [[Cancelables]]
+* [[Reactive Extensions (Rx)]]
 * [[Frequently Asked Questions]]
 * [[Release Notes]]
