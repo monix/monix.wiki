@@ -4,6 +4,7 @@ Functions for creating observables:
 * [empty](Creating-Observables#empty) - creates an Observable that doesn't emit anything besides `onComplete`
 * [unit(elem)](Creating-Observables#unitelem) - creates an Observable that emits just one (given) element
 * [error(ex)](Creating-Observables#errorex) - creates an empty Observable that emits the given error
+* [never()](Creating-Observables#never) - creates an empty Observable that never emits anything, not even `onComplete`
 
 See also:
 
@@ -89,3 +90,10 @@ val obs = Observable.error(new RuntimeException("Dummy"))
 obs.dump("Sample").subscribe()
 //=> 0: Sample-->java.lang.RuntimeException: Dummy
 ```
+
+## never()
+
+Creates an empty `Observable` that never emits anything, not even `onComplete`. Useful for debugging purposes.
+
+<img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/never.png" />
+
