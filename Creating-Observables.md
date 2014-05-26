@@ -165,7 +165,7 @@ Observable.fromSequence(List("A", "B", "C")).dump("Sample").subscribe()
 
 ## fromIterable(iter)
 
-Converts any kind of `Iterable` (either Java's [Iterable](http://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html) or Scala's [Iterable](www.scala-lang.org/api/current/index.html#scala.collection.Iterable)) into an Observable.
+Converts any kind of `Iterable` (either Java's [Iterable](http://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html) or Scala's [Iterable](http://www.scala-lang.org/api/current/index.html#scala.collection.Iterable)) into an Observable.
 
 <img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/fromIterable.png" />
 
