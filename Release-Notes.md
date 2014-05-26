@@ -1,6 +1,6 @@
 # Release Notes
 
-* [[Version 0.9]] - May 23, 2014
+* [Version 0.9](0.9) - May 23, 2014
 * [[Version 0.8]] - May 13, 2014
 * [[Version 0.7]] - April 26, 2014
 * [[Version 0.6]] - April 23, 2004
