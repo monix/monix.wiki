@@ -61,7 +61,7 @@ trait Iterable[+A] {
 }
 ```
 
-An `Iterable` is a factory of iterators. Collections need to implement it because otherwise `Iterators` themselves are mutable and are only traversable once - as in, if you need to traverse the same collection a second time, you'll need a new iterator instance. Lets flip that as well:
+An `Iterable` is a factory of iterators. Collections need to implement it because otherwise `Iterators` themselves are mutable and are only traversable once - as in, if you need to traverse the same collection a second time or with a different consumer, you'll need a new iterator instance. Lets flip that as well:
 
 ```scala
 trait Observable[+A] {
