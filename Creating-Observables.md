@@ -10,6 +10,7 @@ Functions for creating observables:
 * [range(from, until, step=1)](Creating-Observables#rangefrom-until-step1) - emits natural numbers in the given range
 * [fromSequence(seq)](Creating-Observables#fromsequenceseq) - converts a Scala sequence into an Observable
 * [fromIterable(iter)](Creating-Observables#fromiterableiter) - converts any kind of iterable into an Observable
+* [Future[T] is viewed as an Observable[T]](Creating-Observables#futuret-is-an-observablet) 
 
 
 See also:
