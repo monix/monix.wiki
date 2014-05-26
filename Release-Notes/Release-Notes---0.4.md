@@ -1,6 +1,6 @@
-# Release Notes - Version 0.4 - March 31, 2014
+## March 31, 2014
 
-<img src="/docs/assets/monifu.png" align="right" />
+<img src="/assets/monifu.png" align="right" />
 
 - add the `Scheduler` interface with its related implementations
 - write the documentation for Schedulers, available at
