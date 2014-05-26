@@ -1,6 +1,6 @@
 ## March 31, 2014
 
-<img src="/assets/monifu.png" align="right" />
+<img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/monifu.png" align="right" />
 
 - add the `Scheduler` interface with its related implementations
 - write the documentation for Schedulers, available at
