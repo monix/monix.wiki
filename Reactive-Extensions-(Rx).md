@@ -71,9 +71,12 @@ trait Observable[+A] {
 
 An `Observable` is thus like an `Iterable`, a factory for building producers of data that are pushing data into consumers, called `Observers`. When you've got an `Observable` and you want an `Observer` to listen to it, you subscribe to that Observable by means of the `subscribe(observer)` function.
 
-## Examples
+## Example
 
 ```scala
+import monifu.concurrent.Scheduler.Implicits.global
+import monifu.reactive._
+
 // emits an auto-incremented number, every second
 Observable.interval(1.second)
   .drop(10) // drops the first 10 emitted events
