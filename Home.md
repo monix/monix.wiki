@@ -1,2 +1,2 @@
-[[/assets/monifu-300.png|align=right]]
+[[/assets/monifu.png|align=right]]
 
