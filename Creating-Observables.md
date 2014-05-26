@@ -25,6 +25,8 @@ def emit[T](elem: T, nrOfTimes: Int)(implicit scheduler: Scheduler): Observable[
           observer.onNext(elem).onSuccess {
             case Continue => loop(times - 1)
           }
+        else
+          observer.onComplete()
       }
     loop(nrOfTimes)
   }
@@ -32,10 +34,11 @@ def emit[T](elem: T, nrOfTimes: Int)(implicit scheduler: Scheduler): Observable[
 // usage sample
 import monifu.concurrent.Scheduler.Implicits.global
 
-emit(elem=30, nrOfTimes=3).dump("onNext").subscribe()
-//=> 0: onNext-->30
-//=> 1: onNext-->30
-//=> 2: onNext-->30
+emit(elem=30, nrOfTimes=3).dump("Emit").subscribe()
+//=> 0: Emit-->30
+//=> 1: Emit-->30
+//=> 2: Emit-->30
+//=> 3: Emit completed
 ```
 
 ## empty()
