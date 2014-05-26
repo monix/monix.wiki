@@ -51,6 +51,6 @@ Example:
 ```scala
 val obs = Observable.empty[Int]
 
-obs.subscribe(_ => (), ex => (), () => println("COMPLETED"))
-// => COMPLETED
+obs.dump("Sample").subscribe()
+//=> 0: Sample completed
 ```
