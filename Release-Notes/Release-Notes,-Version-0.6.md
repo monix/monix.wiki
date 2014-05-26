@@ -1,4 +1,4 @@
-# Release Notes - Version 0.6 - April 23, 2014
+## Release Notes - Version 0.6 - April 23, 2014
 
 <img src="/docs/assets/monifu.png" align="right" />
 
