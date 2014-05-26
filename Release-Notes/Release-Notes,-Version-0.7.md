@@ -1,4 +1,4 @@
-## Release Notes - Version 0.7.0 - April 26, 2014
+## Version 0.7.0 - April 26, 2014
 
 - add `monifu.misc.Unsafe` to mirror `sun.misc.Unsafe`
 - major refactoring of Atomic references to be based on `sun.misc.Unsafe` instead of wrapping
