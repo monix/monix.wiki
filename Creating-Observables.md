@@ -4,6 +4,9 @@ Functions for creating observables:
 * [empty](Creating-Observables#empty) - creates an Observable that doesn't emit anything besides `onComplete`
 * [unit(elem)](Creating-Observables#unitelem) - creates an Observable that emits just one (given) element
 * [error(ex)](Creating-Observables#errorex) - creates an empty Observable that emits the given error
+* [never()](Creating-Observables#never) - creates an empty Observable that never emits anything, not even `onComplete`
+* [interval(period)](Creating-Observables#intervalperiod) - creates an Observable that emits auto-incremented natural numbers (longs) spaced by a given time interval
+* [continuous(elem)](Creating-Observables#continuouselem) - emits the given element repeatedly
 
 See also:
 
@@ -88,4 +91,40 @@ val obs = Observable.error(new RuntimeException("Dummy"))
 
 obs.dump("Sample").subscribe()
 //=> 0: Sample-->java.lang.RuntimeException: Dummy
+```
+
+## never()
+
+Creates an empty `Observable` that never emits anything, not even `onComplete`. Useful for debugging purposes.
+
+<img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/never.png" />
+
+## interval(period)
+
+Creates an Observable that emits auto-incremented natural numbers (longs) spaced by a given time interval. Starts from 0 with no delay, after which it emits incremented numbers spaced by the `period` of time.
+
+<img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/interval.png" />
+
+```scala
+import concurrent.duration._
+
+Observable.interval(1.second).take(3).dump("Sample").subscribe()
+//=> 0: Sample-->0
+//=> 1: Sample-->1
+//=> 2: Sample-->2
+//=> 3: Sample completed
+```
+
+## continuous(elem)
+
+Creates an Observable that continuously emits the given ''item'' repeatedly.
+
+```scala
+import concurrent.duration._
+
+Observable.continuous("Abc").take(3).dump("Sample").subscribe()
+//=> 0: Sample-->Abc
+//=> 1: Sample-->Abc
+//=> 2: Sample-->Abc
+//=> 3: Sample completed
 ```
