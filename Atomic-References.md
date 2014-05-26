@@ -26,7 +26,7 @@ and use it safely, plus you've got the whole boxing/unboxing overhead.
 
 One problem is that all of these classes do not share a common
 interface and there's no reason for why they shouldn't. See the
-[Atomic[T]](../monifu-core/src/shared/scala/monifu/concurrent/atomic/Atomic.scala), [AtomicNumber[T]](/monifu-core/src/shared/scala/monifu/concurrent/atomic/AtomicNumber.scala) and [BlockableAtomic[T]](/monifu-core/src/main/scala/monifu/concurrent/atomic/BlockableAtomic.scala) traits.
+[Atomic[T]](../monifu-core/src/shared/scala/monifu/concurrent/atomic/Atomic.scala), [AtomicNumber[T]](../monifu-core/src/shared/scala/monifu/concurrent/atomic/AtomicNumber.scala) and [BlockableAtomic[T]](../monifu-core/src/main/scala/monifu/concurrent/atomic/BlockableAtomic.scala) traits.
 
 ```scala
 import monifu.concurrent.atomic.Atomic
