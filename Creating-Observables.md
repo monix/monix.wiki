@@ -51,8 +51,6 @@ Creates an observable that doesn't emit anything, but immediately calls `onCompl
 
 Example:
 ```scala
-import monifu.reactive._
-
 val obs = Observable.empty[Int]
 
 obs.dump("Sample").subscribe()
@@ -67,8 +65,6 @@ Creates an observable that doesn't emit anything, but immediately calls `onCompl
 
 Example:
 ```scala
-import monifu.reactive._
-
 val obs = Observable.unit("Hello, world!")
 
 obs.dump("Sample").subscribe()
@@ -83,11 +79,8 @@ Creates an empty Observable that emits the given error.
 <img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/error.png" />
 
 ```scala
-import monifu.reactive._
-
 val obs = Observable.error(new RuntimeException("Dummy"))
 
 obs.dump("Sample").subscribe()
-//=> 0: Sample-->Hello, world!
-//=> 1: Sample completed
+//=> 0: Sample-->java.lang.RuntimeException: Dummy
 ```
