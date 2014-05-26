@@ -1,12 +1,18 @@
 Functions for creating observables:
 
-* [create](Creating-Observables#create) - creates an Observable from the specified function
+* [create(fn)](Creating-Observables#createfn) - creates an Observable from the specified function
 * [empty](Creating-Observables#empty) - creates an Observable that doesn't emit anything besides `onComplete`
-* [unit](Creating-Observables#unit) - creates an Observable that emits just one (given) element
+* [unit(elem)](Creating-Observables#unitelem) - creates an Observable that emits just one (given) element
+* [error(ex)](Creating-Observables#errorex) - creates an empty Observable that emits the given error
+
+See also:
+
+* Scaladoc: [Observable](http://www.monifu.org/monifu/current/api/#monifu.reactive.Observable$) object
+* [Intro to Rx - Simple Factory Methods](http://www.introtorx.com/Content/v1.0.10621.0/04_CreatingObservableSequences.html#SimpleFactoryMethods)
 
 ***
 
-## create()
+## create(fn)
 
 Creates an Observable from the specified function that's meant to be executed on `subscribe()`.
 
@@ -56,7 +62,7 @@ obs.dump("Sample").subscribe()
 //=> 0: Sample completed
 ```
 
-## unit()
+## unit(elem)
 
 Creates an observable that doesn't emit anything, but immediately calls `onComplete` instead.
 
@@ -69,4 +75,17 @@ val obs = Observable.unit("Hello, world!")
 obs.dump("Sample").subscribe()
 //=> 0: Sample-->Hello, world!
 //=> 1: Sample completed
+```
+
+## error(ex)
+
+Creates an empty Observable that emits the given error.
+
+<img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/error.png" />
+
+```scala
+val obs = Observable.error(new RuntimeException("Dummy"))
+
+obs.dump("Sample").subscribe()
+//=> 0: Sample-->java.lang.RuntimeException: Dummy
 ```
