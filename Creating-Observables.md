@@ -3,6 +3,7 @@ Functions for creating observables:
 * [create](Creating-Observables#create) - creates an Observable from the specified function
 * [empty](Creating-Observables#empty) - creates an Observable that doesn't emit anything besides `onComplete`
 * [unit](Creating-Observables#unit) - creates an Observable that emits just one (given) element
+* [error](Creating-Observables#error) - creates an empty Observable that emits the given error
 
 ***
 
@@ -50,6 +51,8 @@ Creates an observable that doesn't emit anything, but immediately calls `onCompl
 
 Example:
 ```scala
+import monifu.reactive._
+
 val obs = Observable.empty[Int]
 
 obs.dump("Sample").subscribe()
@@ -64,7 +67,25 @@ Creates an observable that doesn't emit anything, but immediately calls `onCompl
 
 Example:
 ```scala
+import monifu.reactive._
+
 val obs = Observable.unit("Hello, world!")
+
+obs.dump("Sample").subscribe()
+//=> 0: Sample-->Hello, world!
+//=> 1: Sample completed
+```
+
+## error()
+
+Creates an empty Observable that emits the given error.
+
+<img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/error.png" />
+
+```scala
+import monifu.reactive._
+
+val obs = Observable.error(new RuntimeException("Dummy"))
 
 obs.dump("Sample").subscribe()
 //=> 0: Sample-->Hello, world!
