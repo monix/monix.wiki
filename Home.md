@@ -11,7 +11,7 @@ API documentation:
 * [monifu](http://www.monifu.org/monifu/current/api/)
 * [monifu-js](http://www.monifu.org/monifu-js/current/api/)
 
-Pages:
+Articles:
 
 * [[Atomic References]]
 * [[Schedulers]] and [[Cancelables]]
