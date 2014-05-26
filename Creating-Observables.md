@@ -6,6 +6,7 @@ Functions for creating observables:
 * [error(ex)](Creating-Observables#errorex) - creates an empty Observable that emits the given error
 * [never()](Creating-Observables#never) - creates an empty Observable that never emits anything, not even `onComplete`
 * [interval(period)](Creating-Observables#intervalperiod) - creates an Observable that emits auto-incremented natural numbers (longs) spaced by a given time interval
+* [continuous(elem)](Creating-Observables#continouselem) - emits the given element repeatedly
 
 See also:
 
@@ -111,5 +112,19 @@ Observable.interval(1.second).take(3).dump("Sample").subscribe()
 //=> 0: Sample-->0
 //=> 1: Sample-->1
 //=> 2: Sample-->2
+//=> 3: Sample completed
+```
+
+## continuous(elem)
+
+Creates an Observable that continuously emits the given ''item'' repeatedly.
+
+```scala
+import concurrent.duration._
+
+Observable.continuous("Abc").take(3).dump("Sample").subscribe()
+//=> 0: Sample-->Abc
+//=> 1: Sample-->Abc
+//=> 2: Sample-->Abc
 //=> 3: Sample completed
 ```
