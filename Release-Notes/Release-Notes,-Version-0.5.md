@@ -1,6 +1,4 @@
-## Release Notes - Version 0.5 - April 10, 2014
-
-<img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/monifu.png" align="right" />
+## Version 0.5 - April 10, 2014
 
 - upgraded cross-compiled Scala 2.11 packages to Scala 2.11.0-RC4
 - changed `BooleanCancelable` into the base `Cancelable` 
