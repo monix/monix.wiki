@@ -34,7 +34,7 @@ trait Observer[-A] {
 }
 ```
 
-This is exactly the interface exposed by the [classic Rx implementation](https://rx.codeplex.com/). The idea being that you give an `Observer` instance to a *producer* and that producer can then push items in it. Note that in comparison with `Iterable[+A]`, which is covariant, this interface is [contra-variant](https://en.wikipedia.org/wiki/Covariance_and_contravariance_(computer_science)).
+This is exactly the interface exposed by the [classic Rx implementation](https://rx.codeplex.com/). The idea being that you give an `Observer` instance to a *producer* and that producer can then push items in it. Note that in comparison with `Iterator[+A]`, which is covariant, this interface is [contra-variant](https://en.wikipedia.org/wiki/Covariance_and_contravariance_(computer_science)).
 
 Well actually Monifu's implementation does back-pressure for safety and correctness, so the above interface looks like this:
 
