@@ -136,3 +136,13 @@ Observable.continuous("Abc").take(3).dump("Sample").subscribe()
 Creates an Observable that emits natural numbers in the *[from;until)* interval with non-zero step value `step` (the increment, default is 1).
 
 <img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/range.png" />
+
+```scala
+Observable.range(1, 10, step=2).dump("Sample").subscribe()
+//=> 0: Sample-->1
+//=> 1: Sample-->3
+//=> 2: Sample-->5
+//=> 3: Sample-->7
+//=> 4: Sample-->9
+//=> 5: Sample completed
+```
