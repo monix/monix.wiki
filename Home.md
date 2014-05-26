@@ -4,3 +4,16 @@
 
 A library providing extensions to Scala's standard library for multi-threading primitives and functional reactive programming. It targets both the JVM and Scala.js.
 
+## Documentation
+
+API documentation:
+
+* [monifu](http://www.monifu.org/monifu/current/api/)
+* [monifu-js](http://www.monifu.org/monifu-js/current/api/)
+
+Pages:
+
+* [[Atomic References]]
+* [[Schedulers]] and [[Cancelables]]
+* [[Frequently Asked Questions]]
+* [[Release Notes]]
