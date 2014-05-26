@@ -8,6 +8,7 @@ Functions for creating observables:
 * [interval(period)](Creating-Observables#intervalperiod) - creates an Observable that emits auto-incremented natural numbers (longs) spaced by a given time interval
 * [continuous(elem)](Creating-Observables#continuouselem) - emits the given element repeatedly
 
+
 See also:
 
 * Scaladoc: [Observable](http://www.monifu.org/monifu/current/api/#monifu.reactive.Observable$) object
@@ -128,3 +129,9 @@ Observable.continuous("Abc").take(3).dump("Sample").subscribe()
 //=> 2: Sample-->Abc
 //=> 3: Sample completed
 ```
+
+## range(from, until, step=1)
+
+Creates an Observable that emits natural numbers in the *[from;until)* interval with non-zero step value `step` (the increment, default is 1).
+
+<img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/range.png" />
