@@ -1,7 +1,5 @@
 ## Release Notes - Version 0.3 - March 27, 2014
 
-<img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/monifu.png" align="right" />
-
 - Atomic References are finally stable, with the documentation
   available at: [/docs/atomic.md](/docs/atomic.md)
 - provided implementation for `NaiveReadWriteLock`, a safe, re-entrant lock
