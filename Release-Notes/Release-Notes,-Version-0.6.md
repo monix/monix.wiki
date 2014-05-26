@@ -8,7 +8,7 @@
 - added `ContextScheduler` for Scala.js
 - renamed `JSAsyncScheduler` to `AsyncScheduler`
 
-# Version 0.6.1 - April 23, 2004
+## Version 0.6.1 - April 23, 2004
 
 - enforce JDK 6 as compilation / packaging target
 - switch to 0.$MAJOR.$MINOR versioning format in which minor releases are for minor
