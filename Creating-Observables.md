@@ -1,9 +1,9 @@
 Functions for creating observables:
 
-* [create](Creating-Observables#createfn) - creates an Observable from the specified function
+* [create(fn)](Creating-Observables#createfn) - creates an Observable from the specified function
 * [empty](Creating-Observables#empty) - creates an Observable that doesn't emit anything besides `onComplete`
-* [unit](Creating-Observables#unitelem) - creates an Observable that emits just one (given) element
-* [error](Creating-Observables#errorex) - creates an empty Observable that emits the given error
+* [unit(elem)](Creating-Observables#unitelem) - creates an Observable that emits just one (given) element
+* [error(ex)](Creating-Observables#errorex) - creates an empty Observable that emits the given error
 
 ***
 
