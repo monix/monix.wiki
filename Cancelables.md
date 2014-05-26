@@ -27,7 +27,6 @@ implementations.
 
 ```scala
 trait Cancelable {
-  def isCanceled: Boolean
   def cancel(): Unit
 }
 ```
@@ -46,7 +45,7 @@ the status. The design rules when implementing cancelables:
 The companion object of `Cancelable` provides handy helpers for building references:
 
 ```scala
-import monifu.concurrent._
+import monifu.concurrent.Cancelable
 
 val s = Cancelable {
   println("Canceling unit of work ...")
@@ -56,8 +55,35 @@ val s = Cancelable {
 Usage is pretty straightforward:
 
 ```
+scala> s.cancel()
+Canceling unit of work ...
+
+scala> s.cancel() // idempotence guaranteed (nothing happens here)
+```
+
+## BooleanCancelable
+
+It's a `Cancelable` that additionally can be asked if it has been canceled or not, with the interface being:
+```scala
+trait BooleanCancelable extends Cancelable {
+  def isCanceled: Boolean
+  def cancel(): Unit
+}
+```
+
+The companion object of `BooleanCancelable` provides handy helpers for building references:
+
+```scala
+val s = BooleanCancelable {
+  println("Canceling unit of work ...")
+}
+```
+
+Usage is pretty straightforward:
+
+```
 scala> s.isCanceled
-res: Boolean = false
+res1: Boolean = false
 
 scala> s.cancel()
 Canceling unit of work ...
@@ -66,7 +92,6 @@ scala> s.isCanceled
 res2: Boolean = true
 
 scala> s.cancel() // idempotence guaranteed (nothing happens here)
-
 ```
 
 ## CompositeCancelable
@@ -196,7 +221,7 @@ is for those instances in which you need some sort of composite that `onCancel` 
 after all children cancelables to be canceled too, before executing its callback.
 
 ```scala
-import monifu.concurrent.cancelables.RefCountCancelable
+import monifu.reactive.cancelables.RefCountCancelable
 
 val refs = RefCountCancelable { println("Everything was canceled") }
 
