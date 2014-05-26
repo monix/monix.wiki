@@ -14,6 +14,7 @@ Creates an Observable from the specified function that's meant to be executed on
 Example of an Observable constructor for emitting `elem` a number of times equal to `nrOfTimes`:
 ```scala
 import monifu.reactive._
+import monifu.reactive.api.Ack.Continue
 import monifu.concurrent.Scheduler
 
 def emit[T](elem: T, nrOfTimes: Int)(implicit scheduler: Scheduler): Observable[T] = 
@@ -25,7 +26,16 @@ def emit[T](elem: T, nrOfTimes: Int)(implicit scheduler: Scheduler): Observable[
             case Continue => loop(times - 1)
           }
       }
+    loop(nrOfTimes)
   }
+
+// usage sample
+import monifu.concurrent.Scheduler.Implicits.global
+
+emit(elem=30, nrOfTimes=3).dump("Sample").subscribe()
+//=> 0: Sample-->30
+//=> 1: Sample-->30
+//=> 2: Sample-->30
 ```
 
 ## empty()
