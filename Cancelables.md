@@ -31,7 +31,7 @@ trait Cancelable {
 }
 ```
 
-[Cancelable](../monifu/src/shared/scala/monifu/concurrent/Cancelable.scala) objects have a `cancel()` method
+[Cancelable](https://github.com/alexandru/monifu/blob/master/monifu/src/shared/scala/monifu/concurrent/Cancelable.scala) objects have a `cancel()` method
 that can be used for resource release / cleanup and an `isCanceled` method that can be used to query
 the status. The design rules when implementing cancelables:
 
@@ -97,7 +97,7 @@ scala> s.cancel() // idempotence guaranteed (nothing happens here)
 ## CompositeCancelable
 
 A
-[CompositeCancelable](../monifu/src/shared/scala/monifu/reactive/cancelables/CompositeCancelable.scala)
+[CompositeCancelable](https://github.com/alexandru/monifu/blob/master/monifu/src/shared/scala/monifu/reactive/cancelables/CompositeCancelable.scala)
 is an aggregate of `Cancelable` references (to which you can add new
 references or remove existing ones) and that are handled in aggregate
 when doing a `cancel()`.
@@ -133,7 +133,7 @@ Ooops, canceling this one too...
 ```
 
 This is used for example in
-[ConcurrentScheduler](../monifu/src/main/scala/monifu/concurrent/schedulers/ConcurrentScheduler.scala)
+[ConcurrentScheduler](https://github.com/alexandru/monifu/blob/master/monifu/src/main/scala/monifu/concurrent/schedulers/ConcurrentScheduler.scala)
 within `scheduleOnce()`. Lets analyze that method for a bit, shall we?
 Checkout the comments:
 
@@ -206,7 +206,7 @@ Ooops, canceling this one too...
 ## SingleAssignmentCancelable
 
 A
-[SingleAssignmentCancelable](../monifu/src/shared/scala/monifu/reactive/cancelables/SingleAssignmentCancelable.scala)
+[SingleAssignmentCancelable](https://github.com/alexandru/monifu/blob/master/monifu/src/shared/scala/monifu/reactive/cancelables/SingleAssignmentCancelable.scala)
 behaves just like a `MultiAssignmentCancelable`, except that it can be
 assigned only once. On a second assignment, it throws an
 `IllegalStateException`.
@@ -216,7 +216,7 @@ already been canceled, will cancel the reference being assigned.
 
 ## RefCountCancelable
 
-A [RefCountCancelable](../monifu/src/shared/scala/monifu/reactive/cancelables/RefCountCancelable.scala)
+A [RefCountCancelable](https://github.com/alexandru/monifu/blob/master/monifu/src/shared/scala/monifu/reactive/cancelables/RefCountCancelable.scala)
 is for those instances in which you need some sort of composite that `onCancel` waits
 after all children cancelables to be canceled too, before executing its callback.
 
@@ -246,4 +246,4 @@ ref2.cancel() // <-- prints "Everything was canceled"
 
 ## Further Reading
 
-See [Schedulers](./schedulers.md).
+See [[Schedulers]]
