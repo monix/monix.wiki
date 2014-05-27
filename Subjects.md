@@ -1,0 +1,80 @@
+A `Subject` is both an `Observable[I]` and an `Observer[O]` at the same time. Its definition is in fact:
+```scala
+trait Subject[-I, +O] extends Observable[O] with Observer[I]
+```
+
+A `Subject` instance can thus act like a bridge, or a proxy producers and consumers. Because it is an `Observer` it can subscribe to `Observables` and because it is an `Observable` it can be subscribed to.
+
+Most commonly, a `Subject` instance is used to transform a unicast (cold) `Observable` into a multicast (hot) one, by means of:
+
+```scala
+val connectableObservable = 
+  observable.multicast(subjectInstance)
+
+// make subscriptions
+connectableObservable.subscribe()
+connectableObservable.subscribe()
+
+// connect, starting the stream and sharing 
+// the same source between all observers
+connectableObservable.connect()
+```
+
+The following `Subject` types are available:
+
+* [PublishSubject](Subjects#publishsubject)
+* [BehaviorSubject](Subject#behaviorsubject)
+* [ReplaySubject](Subjects#replaysubject)
+
+## PublishSubject
+
+A `PublishSubject` emits to a subscriber only those items that are
+emitted by the source subsequent to the time of the subscription.
+
+<img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/S.PublishSubject.png" />
+
+If the source terminates with an error, the `PublishSubject` will not emit any
+items to subsequent subscribers, but will simply pass along the error
+notification from the source Observable.
+
+<img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/S.PublishSubject.e.png" />
+
+Working with a simple subject:
+```scala
+import monifu.reactive.subjects.PublishSubject
+
+val subject = PublishSubject[Int]()
+subject.dump("Subject").subscribe()
+
+subject.onNext(1)
+//=> 0: Subject-->1
+
+subject.onComplete()
+//=> 1: Subject completed
+```
+
+**WARNING:** Subjects obey the Monifu Rx contract, meaning that `onNext` call events must respect the back-pressure mechanism (i.e. `onNext` returns a `Future[Ack]` and must not be called until the previous `onNext` is done) and must not be concurrent. For example, in the above snippet a second call to `onNext` immediately after the first one would have been illegal (without checking the result of the first call).
+
+Transforming a cold observable into a multicast observable backed by a `PublishSubject` is easy:
+```scala
+import concurrent.duration._
+import monifu.reactive.Observable
+import monifu.reactive.subjects.PublishSubject
+import monifu.concurrent.Scheduler.Implicits.global
+
+val obs = Observable.interval(1.second).multicast(PublishSubject[Int]())
+// creating subscriptions
+obs.dump("Sub1").subscribe()
+// starting the stream
+val cancelable = obs.connect()
+
+// ...
+// can later be canceled, completing all observers in the process
+cancelable.cancel()
+```
+
+Actually, the `Observable` interface has a shortcut `multicast(publishSubject)`, which is the `publish()` method:
+```scala
+Observable.interval(1.second).publish()
+```
+
