@@ -14,6 +14,7 @@ Functions for creating observables:
 
 See also:
 
+* [[Subjects]]
 * Scaladoc: [Observable](http://www.monifu.org/monifu/current/api/#monifu.reactive.Observable$) object
 * [Intro to Rx - Simple Factory Methods](http://www.introtorx.com/Content/v1.0.10621.0/04_CreatingObservableSequences.html#SimpleFactoryMethods)
 
