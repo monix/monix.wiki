@@ -91,3 +91,4 @@ Observable.interval(1.second)
 ## Further Reading
 
 * [[Creating Observables]]
+* [[Subjects]]
