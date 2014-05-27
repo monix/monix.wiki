@@ -2,5 +2,6 @@
 * [[Schedulers]] and [[Cancelables]]
 * [[Reactive Extensions (Rx)]]
   * [[Creating Observables]]
+  * [[Multicast Observables & Subjects]]
 * [[Frequently Asked Questions]]
 * [[Release Notes]]
