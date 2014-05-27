@@ -1,9 +1,10 @@
-A `Subject` is both an `Observable[I]` and an `Observer[O]` at the same time. Its definition is in fact:
+A `Subject` is both an `Observable[I]` and an `Observer[O]` at the same time. A `Subject` instance can thus act like a bridge, or a proxy producers and consumers. Because it is an `Observer` it can subscribe to `Observables` and because it is an `Observable` it can be subscribed to. Its definition is in fact:
+
 ```scala
 trait Subject[-I, +O] extends Observable[O] with Observer[I]
 ```
 
-A `Subject` instance can thus act like a bridge, or a proxy producers and consumers. Because it is an `Observer` it can subscribe to `Observables` and because it is an `Observable` it can be subscribed to.
+Or to put it another way, if an `Observable[T]` is the equivalent of a [Future[T]](http://docs.scala-lang.org/overviews/core/futures.html), then a `Subject[T,T]` is the equivalent of a [Promise[T]](http://docs.scala-lang.org/overviews/core/futures.html) ... i.e. a way to build or connect Observables.
 
 Most commonly, a `Subject` instance is used to transform a unicast (cold) `Observable` into a multicast (hot) one, by means of:
 
@@ -23,7 +24,7 @@ connectableObservable.connect()
 The following `Subject` types are available:
 
 * [PublishSubject](Subjects#publishsubject)
-* [BehaviorSubject](Subject#behaviorsubject)
+* [BehaviorSubject](Subjects#behaviorsubject)
 * [ReplaySubject](Subjects#replaysubject)
 
 ## PublishSubject
