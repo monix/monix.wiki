@@ -78,3 +78,71 @@ Actually, the `Observable` interface has a shortcut `multicast(publishSubject)`,
 Observable.interval(1.second).publish()
 ```
 
+## BehaviorSubject
+
+`BehaviorSubject` when subscribed, will emit the most recently emitted item by the source,
+or the `initialValue` (as the seed) in case no value has yet been emitted, the continuing
+to emit events subsequent to the time of invocation.
+
+<img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/S.BehaviorSubject.png" />
+
+When the source terminates in error, the `BehaviorSubject` will not emit any items to
+subsequent subscribers, but instead it will pass along the error notification.
+
+<img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/S.BehaviorSubject.png" />
+
+Example
+```scala
+import monifu.reactive.subjects.BehaviorSubject
+val subject = BehaviorSubject[Int](0)
+
+subject.dump("Behavior").subscribe()
+//=> 0: Behavior-->0
+
+subject.onNext(1)
+//=> 0: Behavior-->1
+
+subject.onComplete()
+//=> 1: Behavior completed
+```
+
+The `Observable` interface has a handy shortcut for creating a multicast connectable observable, backed by a `BehaviorSubject`:
+
+```scala
+val obs = Observable.interval(1.second).behavior()
+
+// creating subscriptions
+obs.dump("Sub1").subscribe()
+
+// starting the stream
+val cancelable = obs.connect()
+
+// ...
+// can later be canceled, completing all observers in the process
+cancelable.cancel()
+```
+
+## ReplaySubject
+
+`ReplaySubject` emits to any observer all of the items that were emitted
+by the source, regardless of when the observer subscribes.
+
+<img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/S.ReplaySubject.png" />
+
+**NOTE:** the default implementation for `ReplaySubject` is based on an unbounded buffer. Must be used with care, since with infinite streams comes infinite memory requirements ;-)
+
+The `Observable` interface has a handy shortcut for creating a multicast connectable observable, backed by a `ReplaySubject`:
+
+```scala
+val obs = Observable.interval(1.second).replay()
+
+// creating subscriptions
+obs.dump("Sub1").subscribe()
+
+// starting the stream
+val cancelable = obs.connect()
+
+// ...
+// can later be canceled, completing all observers in the process
+cancelable.cancel()
+```
