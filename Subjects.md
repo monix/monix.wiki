@@ -155,6 +155,43 @@ An `AsyncSubject` caches and only emits the last value received by `onNext` afte
 
 <img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/S.AsyncSubject.png" />
 
+Example:
+```scala
+import monifu.concurrent.Scheduler.Implicits.global
+import monifu.reactive.subjects.AsyncSubject
+
+val subject = AsyncSubject[Int]()
+subject.dump("Sub1").subscribe()
+
+subject.onNext(1) 
+subject.onNext(2)
+subject.onComplete()
+//=> 0: Sub1-->2
+//=> 1: Sub1 completed
+
+// subscribing after completion
+subject.dump("Sub2").subscribe()
+//=> 0: Sub2-->2
+//=> 1: Sub2 completed
+```
+
 However, if `onError` happens, then `AsyncSubject` only emits the error and nothing else.
 
 <img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/S.AsyncSubject.e.png" />
+
+```scala
+import monifu.concurrent.Scheduler.Implicits.global
+import monifu.reactive.subjects.AsyncSubject
+
+val subject = AsyncSubject[Int]()
+subject.dump("Sub1").subscribe()
+
+subject.onNext(1)
+subject.onNext(2)
+subject.onError(new RuntimeException("dummy"))
+0: Sub1-->java.lang.RuntimeException: dummy
+
+// subscribing after completion
+subject.dump("Sub2").subscribe()
+0: Sub2-->java.lang.RuntimeException: dummy
+```
