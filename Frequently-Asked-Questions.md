@@ -2,7 +2,7 @@
 
 Monifu's Rx implementation was designed for safe processing of streams over asynchronous boundaries, the same purpose that [Iteratees](http://www.playframework.com/documentation/2.2.x/Iteratees) are trying to accomplish in Play Framework for example.
 
-In the classic [Rx design](http://blogs.msdn.com/b/rxteam/archive/2010/10/28/rx-design-guidelines.aspx), implemented currently by Rx.NET and RxJava, back-pressure concerns were left as an exercise to the reader. This has prompted for example the initiation of the [Reactive Streams](http://www.reactive-streams.org/) project. Monifu's implementation addresses back-pressure concerns, while exposing an idiomatic Scala API and will be compatible with the Reactive Streams protocol once it's stabilizes.
+In the classic [Rx design](http://blogs.msdn.com/b/rxteam/archive/2010/10/28/rx-design-guidelines.aspx), implemented currently by Rx.NET and RxJava, back-pressure concerns were left as an exercise to the reader. This has prompted for example the initiation of the [Reactive Streams](http://www.reactive-streams.org/) project. Monifu's implementation addresses back-pressure concerns, while exposing an idiomatic Scala API and will be compatible with the Reactive Streams protocol once it stabilizes.
 
 Iteratees are overlapping in scope, however the focus there is on the composability of consumer (the Iteratee) and not the producer (the Enumerator). Iteratees are also not well suited for multicast producers (single data source, multiple consumers), whereas Rx Observables are designed for both unicast and multicast producers (i.e. cold observables and hot observables).
 
