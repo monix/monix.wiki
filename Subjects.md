@@ -26,6 +26,7 @@ The following `Subject` types are available:
 * [PublishSubject](Subjects#publishsubject)
 * [BehaviorSubject](Subjects#behaviorsubject)
 * [ReplaySubject](Subjects#replaysubject)
+* [AsyncSubject](Subjects#asyncsubject)
 
 ## PublishSubject
 
@@ -147,3 +148,13 @@ val cancelable = obs.connect()
 // can later be canceled, completing all observers in the process
 cancelable.cancel()
 ```
+
+## AsyncSubject
+
+An `AsyncSubject` caches and only emits the last value received by `onNext` after it has been completed with `onComplete`. If `onNext` never happens, then it doesn't emit anything. Observers subscribed after completion also receive the last emitted value.
+
+<img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/S.AsyncSubject.png" />
+
+However, if `onError` happens, then `AsyncSubject` only emits the error and nothing else.
+
+<img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/rx-operators/S.AsyncSubject.e.png" />
