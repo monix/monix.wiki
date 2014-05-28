@@ -18,11 +18,11 @@ connectableObservable.subscribe()
 
 // connect, starting the stream and sharing 
 // the same source between all observers
-val cancelable = connectableObservable.connect()
+val connection = connectableObservable.connect()
 
 // ...
 // later you can stop the stream, sending `onComplete` to all subscribers
-cancelable.cancel()
+connection.cancel()
 ```
 
 The following `Subject` types are available:
