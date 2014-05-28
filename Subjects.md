@@ -1,4 +1,4 @@
-A `Subject` is both an `Observable[I]` and an `Observer[O]` at the same time. A `Subject` instance can thus act like a bridge, or a proxy producers and consumers. Because it is an `Observer` it can subscribe to `Observables` and because it is an `Observable` it can be subscribed to. Its definition is in fact:
+A `Subject` is both an `Observer[I]` and an `Observable[O]` at the same time. A `Subject` instance can thus act like a bridge, or a proxy producers and consumers. Because it is an `Observer` it can subscribe to `Observables` and because it is an `Observable` it can be subscribed to. Its definition is in fact:
 
 ```scala
 trait Subject[-I, +O] extends Observable[O] with Observer[I]
