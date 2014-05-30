@@ -3,5 +3,6 @@
 * [[Reactive Extensions (Rx)]]
   * [[Creating Observables]]
   * [[Subjects]]
+  * [[Design Guidelines (Contract)]]
 * [[Frequently Asked Questions]]
 * [[Release Notes]]
