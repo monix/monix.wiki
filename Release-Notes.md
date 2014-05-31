@@ -1,5 +1,7 @@
 # Release Notes
 
+* [Version 0.12](0.12) - May 31, 2014
+* [Version 0.11](0.11) - May 28, 2014
 * [Version 0.10](0.10) - May 26, 2014
 * [Version 0.9](0.9) - May 23, 2014
 * [Version 0.8](0.8) - May 13, 2014
