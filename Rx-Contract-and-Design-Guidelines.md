@@ -129,9 +129,10 @@ trait Observable[+T] {
 }
 ```
 
-#### 1.4.1. MUST always send `onNext` and `onComplete` events sequentially
+#### 1.4.1. MUST ONLY send `onNext` events in response to demand signaled by the observer
 
-No concurrent `onNext` / `onComplete` events are allowed. This means a clear happens-before relationship between 2 consecutive invocations of `onNext` or between an `onNext` and the ensuing `onComplete`. This is done by waiting on the `Future[Ack]` result of the current `onNext` event, before the following one can happen. The following code for example is illegal:
+The data-source is required to wait on the `Future[Continue]` response of the previous `onNext` event,
+before sending the next `onNext` event. The following code is illegal:
 
 ```scala
 for (event <- sequence) observer.onNext(event)
@@ -150,8 +151,8 @@ def stream[T](observer: Observer[T], sequence: Seq[T]): Unit =
           // invocation may have been synchronous, taking fast path
           case Continue => fastLoop(seq.tail)
           case Cancel => // do nothing, just stop
-          // invocation passed an asynchronous boundary
           case async =>
+            // invocation passed an asynchronous boundary
             // reschedule streaming, after we've got our Continue response
             async.onSuccess {
               case Continue => stream(observer, seq.tail)
@@ -166,7 +167,40 @@ def stream[T](observer: Observer[T], sequence: Seq[T]): Unit =
   })
 ```
 
-#### 1.4.2. MUST send onError in case of failure and cancel the subscription
+#### 1.4.2. MUST NOT call `onNext` / `onComplete` / `onError` concurrently
+
+When calling `onNext` / `onComplete` or `onError` on an `Observable`, there needs to be a clear happens-before relationship between any 2 invocations. The following is illegal:
+
+```scala
+ec.execute(new Runnable() {
+  def run() = {
+    observer.onNext(1)
+  }
+})
+
+observer.onComplete()
+```
+
+#### 1.4.3. SHOULD NOT wait on the `Future[Ack]` result of `onNext` for signaling `onComplete` or `onError`
+
+Sending `onComplete` or `onError` events is not subject to the back-pressure contract of `onNext`.
+This is legal:
+
+```scala
+observer.onNext(1)
+observer.onComplete()
+```
+
+This too is legal:
+
+```scala
+observer.onNext(1)
+observer.onError(new RuntimeException("dummy"))
+```
+
+This requirement is optional. For buffering purposes, you may want back-pressure for `onComplete` or `onError` depending on what you're doing, but as a general guideline, a data-source should not have to wait on consumers for closing a connection or for signaling an error. Note that the non-concurrent notifications rule still applies.
+
+#### 1.4.4. MUST send onError in case of failure and cancel the subscription
 
 In case of failure of any kind, preventing the Observable to make further progress, it MUST terminate its subscription(s) with an `onError` sent downstream, thus letting observers know that (1) the stream has ended and (2) what happened.
 
@@ -175,11 +209,11 @@ MUST protect calls to `onNext` / `onComplete`, sending an `onError` event downst
 1. send an `onError` and cancel the subscription of the guilty observer - which makes sense in case the observable is a multicast observable that sends events to multiple subscribed observers
 2. send an `onError` and terminate the data source, cancel all subscriptions - if that makes sense for the Observable implementation
 
-#### 1.4.3. MUST send onComplete in case it terminates successfully
+#### 1.4.5. MUST send onComplete in case it terminates successfully
 
 In case of a successful termination, the publisher MUST send an onComplete event. Also, in Monifu's Rx implementation, the `onComplete` event is subject to back-pressure. Sending an `onComplete` event must follow a successful `Future[Continue]` from the previous `onNext`, in case a previous `onNext` happened, otherwise (for empty streams) an `onComplete` can be sent directly.
 
-#### 1.4.4. Once onComplete/onError was signaled it is REQUIRED that no further events are sent
+#### 1.4.6. Once onComplete/onError was signaled it is REQUIRED that no further events are sent
 
 Again, the Rx grammar is this:
 ```
