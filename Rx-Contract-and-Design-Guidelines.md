@@ -36,11 +36,11 @@ object Ack {
   case object Continue extends Ack 
   // signals upstream that the observer is no longer interested
   // in events, triggering a subscription cancelation
-  case object Done extends Ack
+  case object Cancel extends Ack
 }
 ```
 
-As an implementation detail, `Continue` inherits from `Future[Continue]` and `Done` inherits from `Future[Done]` - to prevent boxing in cases in which one doesn't need to create a new `Future` instance.
+As an implementation detail, `Continue` inherits from `Future[Continue]` and `Cancel` inherits from `Future[Cancel]` - to prevent boxing in cases in which one doesn't need to create a new `Future` instance.
 
 A `Subject` is both an `Observable` and an `Observer` at the same time and must respect the contract of both, having the following signature:
 
@@ -59,7 +59,7 @@ onNext* (onComplete | onError)?
 This means that the publisher can send *zero* or more `onNext` events, followed by either an `onComplete` or an `onError`. After sending the final `onComplete` or `onError` event, the publisher MUST NOT send any more events. The final event is also marked as optional because:
 
 1. the stream may be infinite and may never complete 
-2. the observer can signal that it doesn't want to receive any more events by means of a `Future[Done]` response in `onNext`, after which the publisher SHOULD NOT send any more events, not even an `onComplete`
+2. the observer can signal that it doesn't want to receive any more events by means of a `Future[Cancel]` response in `onNext`, after which the publisher SHOULD NOT send any more events, not even an `onComplete`
 
 ### 1.3. Observer
 
@@ -73,17 +73,17 @@ trait Observer[-T] {
 sealed trait Ack // acknowledgement
 object Ack {
   case object Continue extends Ack with Future[Continue]
-  case object Done extends Ack with Future[Done]
+  case object Cancel extends Ack with Future[Cancel]
 }
 ```
 
-#### 1.3.1. MUST signal demand by means of Continue or Done
+#### 1.3.1. MUST signal demand by means of Continue or Cancel
 
-When receiving `onNext` events, the Observer must return either a `Future[Continue]`, in which case it signals upstream that it wants the next `onNext`/`onComplete` event, or a `Future[Done]`, in which case it signals that it is no longer interested in receiving events, thus wanting to CANCEL the subscription. An Observer MUST never forget to complete the returned `Future[Ack]` with either a `Continue` or a `Done`, otherwise it blocks the streams.
+When receiving `onNext` events, the Observer must return either a `Future[Continue]`, in which case it signals upstream that it wants the next `onNext`/`onComplete` event, or a `Future[Cancel]`, in which case it signals that it is no longer interested in receiving events, thus wanting to CANCEL the subscription. An Observer MUST never forget to complete the returned `Future[Ack]` with either a `Continue` or a `Cancel`, otherwise it blocks the streams.
 
 #### 1.3.2. MAY behave either synchronously or asynchronously
 
-Because `Continue` and `Done` inherit from `Future[Continue]` respectively `Future[Done]` directly, as an implementation detail an Observer can directly return a `Continue` or `Done` instance. In combination with the Observable's requirement of non-concurrent events, this is legal:
+Because `Continue` and `Cancel` inherit from `Future[Continue]` respectively `Future[Cancel]` directly, as an implementation detail an Observer can directly return a `Continue` or `Cancel` instance. In combination with the Observable's requirement of non-concurrent events, this is legal:
 
 ```scala
 new SumObserver extends Observer[Int] {
@@ -147,7 +147,7 @@ def stream[T](observer: Observer[T], sequence: Seq[T]): Unit =
         observer.onNext(seq.head) match {
           // invocation may have been synchronous, taking fast path
           case Continue => fastLoop(seq.tail)
-          case Done => // do nothing, just stop
+          case Cancel => // do nothing, just stop
           // invocation passed an asynchronous boundary
           case async =>
             // reschedule streaming, after we've got our Continue response
