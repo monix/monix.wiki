@@ -117,6 +117,8 @@ def onNext(elem: T) = {
 }
 ```
 
+Instead, prefer scheduling the blocking piece of computation on a thread-pool meant for I/O.
+
 ### 1.4. Observable
 
 The `Observable` is the producer of data in this producer/consumer scheme, with the following interface:
