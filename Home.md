@@ -2,6 +2,8 @@
 
 <img src="https://raw.githubusercontent.com/wiki/alexandru/monifu/assets/monifu.png" align="right" />
 
+**WARNING (Jan 1, 2016): WIKI IS OLD AND UNMAINTAINED. Fix is in progress :-)**
+
 A library providing extensions to Scala's standard library for multi-threading primitives and functional reactive programming. It targets both the JVM and Scala.js.
 
 ## Documentation
