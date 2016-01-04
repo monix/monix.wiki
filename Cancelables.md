@@ -1,73 +1,99 @@
-# Cancelables
+# Cancelable
 
-<img src="assets/monifu.png" align="right" />
+Scala is missing a general purpose `Cancelable` for canceling
+running computations, for closing connections, etc. Java does
+have the `Closable` interface, but it is related to I/O.
 
-Monifu's Cancelables and [[Schedulers]] are inspired by .NET's
-[Reactive Extensions](https://rx.codeplex.com/) and Netflix's
-[RxJava](https://github.com/Netflix/RxJava) and are cross-compiled to
-[Scala.js](scala-js.org) for also targeting JavaScript runtimes.
-
-Rough equivalents of Monifu's `Cancelable` interface:
+Rough equivalents of Scalax's `Cancelable` interface:
 
 - [java.io.Closable](http://docs.oracle.com/javase/7/docs/api/java/io/Closeable.html),
   pity that this standard interface has improper naming ("cancel" is
   more general than "close") and is about dealing with I/O (since it
-  specifies a `throws IOException` in its API)
+  specifies a `throws IOException` in its API)  
 - [akka.actor.Cancellable](http://doc.akka.io/api/akka/current/index.html#akka.actor.Cancellable),
   pity that this Akka interface is part of Akka (instead of Scala's standard library)
   and doesn't provide any guarantees (e.g. idempotence)
 - [System.IDisposable](http://msdn.microsoft.com/en-us/library/system.idisposable.aspx) from .NET
 - [RxJava Subscription](http://netflix.github.io/RxJava/javadoc/rx/subscriptions/package-summary.html)
 
-Monifu's `Cancelable` is inspired by RxJava's `Subscription` /
-Rx.NET's `IDisposable` and provides equivalents for the most useful
-implementations. 
-
 ## Base Interface
 
+See
+[scalax.concurrent.Cancelable](https://github.com/monifu/scalax/blob/v0.3/cancelable/shared/src/main/scala/scalax/concurrent/Cancelable.scala):
+
 ```scala
+package scalax.concurrent
+
 trait Cancelable {
-  def cancel(): Unit
+  def cancel(): Boolean
 }
 ```
 
-[Cancelable](https://github.com/alexandru/monifu/blob/master/monifu/src/shared/scala/monifu/concurrent/Cancelable.scala) objects have a `cancel()` method
-that can be used for resource release / cleanup and an `isCanceled` method that can be used to query
-the status. The design rules when implementing cancelables:
+`Cancelable` objects have a `cancel()` method that can be used for
+resource release / cleanup:
 
-1. The `close()` method should be idempotent and thread-safe and all `Cancelable` implementations should
-   make sure that it is. Idempotence means that calling it multiple times has the same effect as calling it
-   only once.
-2. After `close()` is invoked, `isCanceled` should imediately become `true` - as in, you can trigger 
-   asynchronous computations in `close()` that could execute on another thread, but after `close()` 
-   is finished, then on the same thread `isCanceled` needs to reflect that `close()` was invoked
+1. The `cancel()` method should be idempotent and thread-safe and all
+   `Cancelable` implementations should make sure that it
+   is. Idempotence means that calling it multiple times has the same
+   effect as calling it only once.
 
-The companion object of `Cancelable` provides handy helpers for building references:
+2. The `cancel()` method should return `true` if the cancelation
+   succeeded, or `false` in case the `Cancelable` was already
+   canceled. Because of the thread-safety guarantee, this method
+   will return `true` at most once, but is allowed to never return
+   `true`.
+
+Because of these properties, we can do things like:
 
 ```scala
-import monifu.concurrent.Cancelable
+val gate = Cancelable()
+// ...
+if (gate.cancel()) {
+  println("Code guaranteed to be executed only once")
+}
+```
+   
+The companion object of `Cancelable` provides handy helpers for
+building references. Constructing a cancelable that executes a piece
+of code on `cancel` is easy:
+
+```scala
+import scalax.concurrent.Cancelable
 
 val s = Cancelable {
   println("Canceling unit of work ...")
 }
-```
 
-Usage is pretty straightforward:
+// Console session ...
 
-```
 scala> s.cancel()
 Canceling unit of work ...
+res: Boolean = true
 
 scala> s.cancel() // idempotence guaranteed (nothing happens here)
+res: Boolean = false
+```
+
+We can also build a `Cancelable` that is already canceled:
+
+```scala
+val alreadyCanceled = Cancelable.empty
+
+scala> s.cancel()
+res: Boolean = false
 ```
 
 ## BooleanCancelable
 
-It's a `Cancelable` that additionally can be asked if it has been canceled or not, with the interface being:
+A
+[BooleanCancelable](https://github.com/monifu/scalax/blob/v0.3/cancelable/shared/src/main/scala/scalax/concurrent/cancelables/BooleanCancelable.scala)
+is a `Cancelable` that additionally can be asked if it has been
+canceled or not, with the interface being:
+
 ```scala
 trait BooleanCancelable extends Cancelable {
   def isCanceled: Boolean
-  def cancel(): Unit
+  def cancel(): Boolean
 }
 ```
 
@@ -79,6 +105,7 @@ val s = BooleanCancelable {
 }
 ```
 
+
 Usage is pretty straightforward:
 
 ```
@@ -87,20 +114,54 @@ res1: Boolean = false
 
 scala> s.cancel()
 Canceling unit of work ...
-
-scala> s.isCanceled
 res2: Boolean = true
 
+scala> s.isCanceled
+res3: Boolean = true
+
 scala> s.cancel() // idempotence guaranteed (nothing happens here)
+res4: Boolean = false
 ```
+
+By default the `isCanceled` method does give you visibility guarantees
+(e.g. a change to `true` will be visible after cancelation), but
+because synchronization is expensive `BooleanCancelable` also has a
+variant with weak guarantees for `isCanceled`. This is called
+(internally) the `WeakBooleanCancelable` and has these rules:
+
+- it cannot execute any piece of code on cancelation
+- `cancel()` always returns `false` with no exception
+- the internal reference for `isCanceled` has the writes ordered with
+  previous operations, but not with subsequent ones. It is not a
+  volatile write so it might not become visible, but if its `true`
+  value becomes visible for a thread, then it stays that way
+
+Usage:
+
+```scala
+val weak = BooleanCancelable.weak()
+
+scala> weak.cancel() // always returns false
+res1: Boolean = false
+
+scala> weak.isCanceled // might have visibility problems
+res2: Boolean = true
+```
+
+The weak version of `BooleanCancelable` is useful sometimes because
+the normal version uses an atomic reference internally and works with
+compare-and-set operations and that might get expensive for those
+cases where you just want a boolean flag and don't care much about
+visibility concerns.
 
 ## CompositeCancelable
 
 A
-[CompositeCancelable](https://github.com/alexandru/monifu/blob/master/monifu/src/shared/scala/monifu/reactive/cancelables/CompositeCancelable.scala)
+[CompositeCancelable](https://github.com/monifu/scalax/blob/v0.3/cancelable/shared/src/main/scala/scalax/concurrent/cancelables/CompositeCancelable.scala)
 is an aggregate of `Cancelable` references (to which you can add new
 references or remove existing ones) and that are handled in aggregate
-when doing a `cancel()`.
+when doing a `cancel()`. A `CompositeCancelable` is also a
+`BooleanCancelable` with strong guarantees for `isCanceled`.
 
 ```scala
 val composite = CompositeCancelable()
@@ -116,12 +177,19 @@ composite += Cancelable {
 Canceling, as mentioned, works in aggregate, with idempotence preserved:
 
 ```
+scala> composite.isCanceled
+res0: Boolean = false
+
 scala> composite.cancel()
 Canceling unit of work 1
 Canceling unit of work 2
+res1: Boolean = true
+
+scala> composite.isCanceled
+res2: Boolean = true
 
 scala> composite.cancel() // is idempotent so nothing happens here
-
+res3: Boolean = false
 ```
 
 However, if the composite is already canceled when adding a new
@@ -132,57 +200,20 @@ scala> composite += Cancelable { println("Ooops, canceling this one too...") }
 Ooops, canceling this one too...
 ```
 
-This is used for example in
-[ConcurrentScheduler](https://github.com/alexandru/monifu/blob/master/monifu/src/main/scala/monifu/concurrent/schedulers/ConcurrentScheduler.scala)
-within `scheduleOnce()`. Lets analyze that method for a bit, shall we?
-Checkout the comments:
-
-```scala
-def scheduleOnce(initialDelay: FiniteDuration, action: => Unit): Cancelable = {
-  // boolean indicating whether the unit of computation was canceled or not
-  val isCancelled = Atomic(false)
-  // we need one Cancelable for manipulating the above boolean
-  val sub = CompositeCancelable(Cancelable {
-    isCancelled := true
-  })
-
-  val runnable = new Runnable {
-    def run(): Unit =
-      ec.execute(new Runnable {
-        def run(): Unit =
-          // checking our atomic boolean, if false then don't execute
-          if (!isCancelled.get) action
-      })
-  }
-
-  // schedule the task for execution
-  val task = s.schedule(runnable, initialDelay.toMillis, TimeUnit.MILLISECONDS)
-  
-  // adding to our composite another cancelable that removes
-  // the task from our queue of pending tasks ... we couldn't have added this
-  // above, because the `task` reference wasn't available yet
-  sub += Cancelable {
-    task.cancel(true)
-  }
-
-  // returning the composite, that on cancel() should both set isCanceled to false
-  // and cancel the pending task
-  sub
-}
-```
-
 ## MultiAssignmentCancelable
 
-Represents a `Cancelable` that can hold another `Cancelable` reference
-and that can also swap this reference.
+A
+[MultiAssignmentCancelable](https://github.com/monifu/scalax/blob/v0.3/cancelable/shared/src/main/scala/scalax/concurrent/cancelables/MultiAssignmentCancelable.scala)
+represents a `BooleanCancelable` that can hold another `Cancelable`
+reference and that can also swap this reference.
 
 ```scala
 val s = MultiAssignmentCancelable()
 
 // sets the initial value
-s() = Cancelable { println("Terminating first unit") }
+s := Cancelable { println("Terminating first unit") }
 // swaps the value with another one
-s() = Cancelable { println("Terminating second unit") }
+s := Cancelable { println("Terminating second unit") }
 ```
 
 On cancel, the boxed reference gets canceled too:
@@ -190,23 +221,24 @@ On cancel, the boxed reference gets canceled too:
 ```
 scala> s.cancel()
 Terminating second unit
+res1: Boolean = true
 
 scala> s.cancel() // idempotent, so calling it a second time does nothing
-
+res2: Boolean = false
 ```
 
-As with the composite, if the `MultiAssignmentCancelable` is already canceled, then on
-assignment it cancels the reference being assigned.
+As with the composite, if the `MultiAssignmentCancelable` is already
+canceled, then on assignment it cancels the reference being assigned.
 
 ```
-scala> s() = Cancelable { println("Ooops, canceling this one too...") }
+scala> s := Cancelable { println("Ooops, canceling this one too...") }
 Ooops, canceling this one too...
 ```
 
 ## SingleAssignmentCancelable
 
 A
-[SingleAssignmentCancelable](https://github.com/alexandru/monifu/blob/master/monifu/src/shared/scala/monifu/reactive/cancelables/SingleAssignmentCancelable.scala)
+[SingleAssignmentCancelable](https://github.com/monifu/scalax/blob/v0.3/cancelable/shared/src/main/scala/scalax/concurrent/cancelables/SingleAssignmentCancelable.scala)
 behaves just like a `MultiAssignmentCancelable`, except that it can be
 assigned only once. On a second assignment, it throws an
 `IllegalStateException`.
@@ -216,12 +248,14 @@ already been canceled, will cancel the reference being assigned.
 
 ## RefCountCancelable
 
-A [RefCountCancelable](https://github.com/alexandru/monifu/blob/master/monifu/src/shared/scala/monifu/reactive/cancelables/RefCountCancelable.scala)
-is for those instances in which you need some sort of composite that `onCancel` waits
-after all children cancelables to be canceled too, before executing its callback.
+A
+[RefCountCancelable](https://github.com/monifu/scalax/blob/v0.3/cancelable/shared/src/main/scala/scalax/concurrent/cancelables/RefCountCancelable.scala)
+is for those instances in which you need some sort of composite that
+`onCancel()` waits after all children cancelables to be canceled too,
+before executing its callback.
 
 ```scala
-import monifu.reactive.cancelables.RefCountCancelable
+import scalax.concurrent.cancelables.RefCountCancelable
 
 val refs = RefCountCancelable { println("Everything was canceled") }
 
@@ -244,6 +278,22 @@ ref1.cancel() // <-- release reference, nothing happens here
 ref2.cancel() // <-- prints "Everything was canceled"
 ```
 
-## Further Reading
+## SerialCancelable
 
-See [[Schedulers]]
+A
+[SerialCancelable](https://github.com/monifu/scalax/blob/v0.3/cancelable/shared/src/main/scala/scalax/concurrent/cancelables/SerialCancelable.scala)
+represents a `BooleanCancelable` whose underlying cancelable can be
+swapped for another cancelable which causes the previous underlying
+cancelable to be canceled.
+
+Example:
+```scala
+val s = SerialCancelable()
+
+s := c1 // sets the underlying cancelable to c1
+s := c2 // cancels c1 and swaps the underlying cancelable to c2
+
+s.cancel() // also cancels c2
+
+s := c3 // also cancels c3, because s is already canceled
+```
