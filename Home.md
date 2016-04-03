@@ -9,7 +9,7 @@ A library providing extensions to Scala's standard library for multi-threading p
 ## Documentation
 
 API documentation:
-* [monix](thttps://monix.io/docs/2.0-M1/api/#package)
+* [monix](https://monix.io/docs/2.0-M1/api/#package)
 
 Articles:
 
